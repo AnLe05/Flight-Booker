@@ -1,0 +1,22 @@
+<h1>Search Flights</h1>
+<%= form_with url: flights_path, method: :get, local: true do %>
+  <%= select_tag :departure_airport_id, options_from_collection_for_select(@airports, :id, :code), prompt: 'From' %>
+  <%= select_tag :arrival_airport_id, options_from_collection_for_select(@airports, :id, :code), prompt: 'To' %>
+  <%= select_tag :date, options_for_select(@dates.map { |d| [d.to_s, d] }), prompt: 'Date' %>
+  <%= select_tag :num_passengers, options_for_select(@passenger_options), prompt: 'Passengers' %>
+  <%= submit_tag 'Search' %>
+<% end %>
+
+<% if @flights.any? %>
+  <h2>Available Flights</h2>
+  <%= form_with url: new_booking_path, method: :get, local: true do %>
+    <% @flights.each do |flight| %>
+      <div>
+        <%= radio_button_tag :flight_id, flight.id %>
+        <%= label_tag "flight_id_#{flight.id}", "#{flight.departure_airport.code} → #{flight.arrival_airport.code} at #{flight.start_datetime}" %>
+      </div>
+    <% end %>
+    <%= hidden_field_tag :num_passengers, params[:num_passengers] %>
+    <%= submit_tag 'Continue' %>
+  <% end %>
+<% end %>

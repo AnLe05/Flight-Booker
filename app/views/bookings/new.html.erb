@@ -1,0 +1,18 @@
+
+# File: app/views/bookings/new.html.erb
+<h1>Passenger Info</h1>
+<%= form_with model: @booking, local: true do |f| %>
+  <%= f.hidden_field :flight_id %>
+  <% @booking.passengers.each_with_index do |p, i| %>
+    <fieldset>
+      <legend>Passenger <%= i + 1 %></legend>
+      <%= f.fields_for :passengers, p do |pf| %>
+        <%= pf.label :name %>
+        <%= pf.text_field :name %><br>
+        <%= pf.label :email %>
+        <%= pf.email_field :email %>
+      <% end %>
+    </fieldset>
+  <% end %>
+  <%= f.submit 'Book Flight' %>
+<% end %>
